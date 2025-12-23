@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import Sidebar from "../components/Sidebar";
 import ChatContainer from "../components/ChatContainer";
 import RightSidebar from "../components/RightSidebar";
+import { ChatContext } from "../context/ChatContext";
 
 const HomePage = () => {
-  // null = no chat selected
-  const [selectedUser, setSelectedUser] = useState(null);
+  // get both from context
+  const { selectedUser, setSelectedUser } = useContext(ChatContext);
 
   return (
     <div className="w-full h-screen px-[5%] md:px-[15%]">
@@ -19,18 +20,12 @@ const HomePage = () => {
         }`}
       >
         {/* Left Sidebar */}
-        <Sidebar
-          selectedUser={selectedUser}
-          setSelectedUser={setSelectedUser}
-        />
+        <Sidebar />
 
         {/* Chat Area */}
-        <ChatContainer
-          selectedUser={selectedUser}
-          setSelectedUser={setSelectedUser}
-        />
+        <ChatContainer />
 
-        {/* Right Sidebar (only when user selected) */}
+        {/* Right Sidebar */}
         {selectedUser && (
           <RightSidebar
             selectedUser={selectedUser}

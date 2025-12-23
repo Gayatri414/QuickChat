@@ -27,12 +27,14 @@ const LoginPage = () => {
 
   try {
     if (currState === "Sign up") {
-      await login("signup", {
-        fullName,
-        email,
-        password,
-        bio,
-      });
+    await login("signup", {
+  fullName,
+  email,
+  password,
+  bio,
+});
+
+
     } else {
       await login("login", {
         email,

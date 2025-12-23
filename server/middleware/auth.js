@@ -1,7 +1,6 @@
 import User from "../modals/User.js";
 import jwt from "jsonwebtoken";
 
-// middleware to protect routes
 export const protectRoute = async (req, res, next) => {
   try {
     const token =
@@ -11,13 +10,19 @@ export const protectRoute = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: "No token provided",
+        message: "Token missing",
       });
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // 🔥 FIX IS HERE
+    if (!decoded?.id) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid token payload",
+      });
+    }
+
     const user = await User.findById(decoded.id).select("-password");
 
     if (!user) {
@@ -27,13 +32,13 @@ export const protectRoute = async (req, res, next) => {
       });
     }
 
-    req.user = user; // ✅ user is now available everywhere
+    req.user = user;
     next();
   } catch (error) {
-    console.log(error.message);
-    res.status(401).json({
+    console.error("Auth error:", error.message);
+    return res.status(401).json({
       success: false,
-      message: "Not authorized",
+      message: "Invalid or expired token",
     });
   }
 };

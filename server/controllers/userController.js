@@ -33,7 +33,7 @@ export const signup = async (req, res) => {
       bio,
     });
 
-    // 🔑 JWT MUST USE `id`
+    //  JWT MUST USE `id`
     const token = jwt.sign(
       { id: user._id },
       process.env.JWT_SECRET,
@@ -85,7 +85,7 @@ export const login = async (req, res) => {
       });
     }
 
-    // 🔑 SAME JWT PAYLOAD KEY
+    //  SAME JWT PAYLOAD KEY
     const token = jwt.sign(
       { id: user._id },
       process.env.JWT_SECRET,
